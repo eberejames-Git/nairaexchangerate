@@ -1,0 +1,132 @@
+<!--{"title": "Cheap flights Lagos to London (and London to Lagos)", "description": "Compare flights between Lagos, Abuja and London Heathrow or Gatwick. Search fares, see which airlines fly the route and get tips on paying in naira or dollars.", "path": "flights", "updated": "2026-12-03", "kind": "page"}-->
+<style>
+.fl-hero{position:relative;border-radius:22px;padding:clamp(22px,4vw,36px) clamp(22px,4vw,36px) 56px;color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,#c8102e 0%,#e8453c 38%,#ff8a3d 70%,#ffc24b 100%);box-shadow:0 18px 40px rgba(200,16,46,.28)}
+.fl-hero::after{content:"✈";position:absolute;right:-10px;top:-30px;font-size:180px;opacity:.13;transform:rotate(-18deg)}
+.fl-hero h1{color:#fff;margin:0 0 6px}
+.fl-hero p{color:#fff6ef;margin:0;font-weight:600;max-width:560px}
+.fl-search{position:relative;z-index:2;background:var(--bg);color:var(--ink);border-radius:18px;padding:18px;margin:-26px 12px 0;
+  box-shadow:0 4px 8px rgba(40,0,8,.06),0 22px 44px rgba(40,0,8,.16);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+.fl-search > div:nth-child(-n+2){grid-column:span 2}
+.fl-search button{width:100%}
+@media (max-width:820px){.fl-search{grid-template-columns:1fr 1fr}.fl-search > div:nth-child(-n+2){grid-column:auto}}
+.fl-hero + .fl-search{margin-top:-26px}
+.fl-search label{display:block;font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.fl-search select,.fl-search input{width:100%;font:inherit;font-weight:700;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--page);color:var(--ink);min-width:0}
+.fl-search button{font:inherit;font-weight:800;padding:12px 16px;border:0;border-radius:12px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7d0a1c,#c8102e)}
+.fl-search button:hover{filter:brightness(1.08)}
+.fl-hint{font-size:.82rem;color:var(--muted);margin:10px 14px 0}
+.fl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:18px 0 6px;padding:0;list-style:none}
+.fl-cards li{margin:0}
+.fl-card{display:block;height:100%;border-radius:18px;padding:18px 18px 16px;color:#fff;text-decoration:none;position:relative;overflow:hidden;
+  box-shadow:0 10px 24px rgba(20,10,40,.18);transition:transform .18s ease,box-shadow .18s ease}
+.fl-card:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(20,10,40,.26)}
+.fl-card b{display:block;font-family:var(--display);font-weight:900;font-size:1.25rem;letter-spacing:-.01em;color:#fff}
+.fl-card span{display:block;font-weight:600;font-size:.9rem;opacity:.92;margin-top:4px;color:#fff}
+.fl-card em{display:inline-block;margin-top:12px;font-style:normal;font-weight:800;font-size:.85rem;background:rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;color:#fff}
+.c1{background:linear-gradient(135deg,#c8102e,#ff5f6d)}
+.c2{background:linear-gradient(135deg,#5b2bd6,#9a6bff)}
+.c3{background:linear-gradient(135deg,#0b8a6f,#2fd3a6)}
+.c4{background:linear-gradient(135deg,#0a62c9,#41a6ff)}
+.c5{background:linear-gradient(135deg,#d9480f,#ffa94d)}
+.c6{background:linear-gradient(135deg,#a3127a,#f06595)}
+.fl-air{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:16px 0;padding:0;list-style:none}
+.fl-air li{margin:0;background:var(--bg);border-radius:16px;padding:16px;border-top:5px solid var(--c,#c8102e);
+  box-shadow:0 2px 4px rgba(40,0,8,.05),0 12px 26px rgba(40,0,8,.1);transition:transform .18s ease}
+.fl-air li:hover{transform:translateY(-4px)}
+.fl-air b{display:block;font-family:var(--display);font-weight:800;font-size:1.02rem}
+.fl-air small{display:inline-block;font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:2px 9px;margin:6px 0;background:var(--red-soft);color:var(--red)}
+.fl-air p{margin:4px 0 0;font-size:.9rem}
+.fl-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
+.fl-tip{border-radius:16px;padding:16px 18px;box-shadow:0 10px 24px rgba(40,0,8,.08)}
+.fl-tip h3{margin:0 0 6px}
+.fl-tip p{margin:0;font-size:.92rem}
+.t1{background:#fff4e6}.t2{background:#e7f5ff}.t3{background:#ebfbee}.t4{background:#f3f0ff}
+.fl-tip h3,.fl-tip p{color:#1c1315}
+.fl-cur{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.fl-cur div{border-radius:18px;padding:18px;color:#fff;box-shadow:0 12px 28px rgba(20,10,40,.18)}
+.fl-cur h3{color:#fff;margin:0 0 6px}.fl-cur p,.fl-cur li{color:#fff;font-size:.92rem;margin:4px 0}
+.ng{background:linear-gradient(135deg,#0b7a3e,#20b15a)}.us{background:linear-gradient(135deg,#1d3b8f,#3c6fe0)}
+@media (max-width:600px){.fl-cur{grid-template-columns:1fr}.fl-search{margin:-20px 4px 0;grid-template-columns:minmax(0,1fr)}.fl-tips{grid-template-columns:1fr 1fr}}
+</style>
+
+<div class="fl-hero">
+<p class="crumbs" style="color:#fff"><a href="/" style="color:#fff">Home</a> › Flights</p>
+<h1>Flights between Nigeria and London</h1>
+<p>Search Lagos, Abuja and London fares in one place, see who flies the route, and work out whether paying in naira or dollars is cheaper.</p>
+</div>
+
+<form class="fl-search" id="flForm">
+  <div><label for="flFrom">From</label><select id="flFrom">
+    <option value="LOS">Lagos (LOS)</option><option value="ABV">Abuja (ABV)</option><option value="PHC">Port Harcourt (PHC)</option>
+    <option value="LON">London (any airport)</option><option value="LHR">London Heathrow (LHR)</option><option value="LGW">London Gatwick (LGW)</option><option value="MAN">Manchester (MAN)</option></select></div>
+  <div><label for="flTo">To</label><select id="flTo">
+    <option value="LHR">London Heathrow (LHR)</option><option value="LON">London (any airport)</option><option value="LGW">London Gatwick (LGW)</option><option value="MAN">Manchester (MAN)</option>
+    <option value="LOS">Lagos (LOS)</option><option value="ABV">Abuja (ABV)</option><option value="PHC">Port Harcourt (PHC)</option></select></div>
+  <div><label for="flOut">Depart</label><input type="date" id="flOut" required></div>
+  <div><label for="flBack">Return (optional)</label><input type="date" id="flBack"></div>
+  <div><label for="flPax">Passengers</label><select id="flPax"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+  <div><button type="submit">Search flights →</button></div>
+</form>
+<p class="fl-hint">Opens fare results from our travel partner in a new tab. Prices are set by airlines and agents and can change quickly.</p>
+
+<h2>Popular routes</h2>
+<ul class="fl-cards">
+<li><a class="fl-card c1" data-route="LOS-LHR" href="https://www.aviasales.com/" target="_blank" rel="sponsored noopener"><b>Lagos → London Heathrow</b><span>Direct flights, about 6½ hours</span><em>Search fares →</em></a></li>
+<li><a class="fl-card c2" data-route="LHR-LOS" href="https://www.aviasales.com/" target="_blank" rel="sponsored noopener"><b>London → Lagos</b><span>Visiting family? Book early for December</span><em>Search fares →</em></a></li>
+<li><a class="fl-card c3" data-route="ABV-LHR" href="https://www.aviasales.com/" target="_blank" rel="sponsored noopener"><b>Abuja → London</b><span>Direct and one-stop options</span><em>Search fares →</em></a></li>
+<li><a class="fl-card c4" data-route="LOS-LGW" href="https://www.aviasales.com/" target="_blank" rel="sponsored noopener"><b>Lagos → London Gatwick</b><span>Another direct option into London</span><em>Search fares →</em></a></li>
+<li><a class="fl-card c5" data-route="LOS-MAN" href="https://www.aviasales.com/" target="_blank" rel="sponsored noopener"><b>Lagos → Manchester</b><span>One-stop routes via Europe and the Gulf</span><em>Search fares →</em></a></li>
+<li><a class="fl-card c6" data-route="MAN-LOS" href="https://www.aviasales.com/" target="_blank" rel="sponsored noopener"><b>Manchester → Lagos</b><span>Avoid London, fly from the North</span><em>Search fares →</em></a></li>
+</ul>
+
+<h2>Who flies between Nigeria and the UK?</h2>
+<ul class="fl-air">
+<li style="--c:#1b3f8f"><b>British Airways</b><small>Direct</small><p>Lagos and Abuja to London Heathrow.</p></li>
+<li style="--c:#c8102e"><b>Virgin Atlantic</b><small>Direct</small><p>Lagos to London Heathrow.</p></li>
+<li style="--c:#1e6fd9"><b>Air Peace</b><small>Direct</small><p>Nigerian airline flying Lagos to London Gatwick.</p></li>
+<li style="--c:#8a1538"><b>Qatar Airways &amp; Emirates</b><small>One stop</small><p>Via Doha or Dubai, often to several UK airports.</p></li>
+<li style="--c:#e30a17"><b>Turkish Airlines</b><small>One stop</small><p>Via Istanbul, with many UK destinations.</p></li>
+<li style="--c:#0b8a3f"><b>Ethiopian, Royal Air Maroc, EgyptAir</b><small>One stop</small><p>Via Addis Ababa, Casablanca or Cairo, often cheaper.</p></li>
+</ul>
+<p class="muted" style="font-size:.88rem;color:var(--muted)">Routes and schedules change. Always check the current timetable when you search.</p>
+
+<h2>Paying in naira or dollars?</h2>
+<p>Airlines selling tickets in Nigeria are supposed to price them in naira: the Nigerian Civil Aviation Authority has repeatedly told airlines to stop selling tickets in dollars, but dollar fares still appear, especially through agents. The same seat can therefore cost different amounts depending on the currency and the exchange rate used.</p>
+<div class="fl-cur">
+<div class="ng"><h3>Paying in naira 🇳🇬</h3><ul><li>Good if your money is already in naira.</li><li>Compare the naira fare with the dollar fare at today's <a href="/" style="color:#fff">official rate</a>.</li><li>Check your bank allows the full amount on your card.</li></ul></div>
+<div class="us"><h3>Paying in dollars or pounds 🇺🇸🇬🇧</h3><ul><li>Booking from the UK in pounds avoids naira card limits.</li><li>Watch for foreign transaction fees on your card.</li><li>Avoid "pay in your own currency" offers at checkout: they often use a poor rate.</li></ul></div>
+</div>
+<p><strong>Quick check:</strong> convert both prices into the same currency with our <a href="/#converter">converter</a> before you pay. If the naira fare works out more than a few percent higher than the dollar fare at the official rate, the airline or agent is using an expensive exchange rate.</p>
+
+<h2>Tips for cheaper flights</h2>
+<div class="fl-tips">
+<div class="fl-tip t1"><h3>📅 Book early for peak season</h3><p>December, Easter and the summer holidays are the busiest times. Fares usually rise as the dates get closer.</p></div>
+<div class="fl-tip t2"><h3>🔁 Try one-stop flights</h3><p>Connections via the Gulf, Istanbul, Casablanca or Addis Ababa can be much cheaper than direct flights.</p></div>
+<div class="fl-tip t3"><h3>🧳 Check the baggage</h3><p>Allowances vary a lot on this route. A cheap fare with one bag can cost more than a dearer fare with two.</p></div>
+<div class="fl-tip t4"><h3>🛂 Sort your documents</h3><p>Check visa, passport validity and transit rules for any connecting country before you book.</p></div>
+</div>
+
+<div class="note"><p>Flight links on this page are partner links: if you book through them we may earn a commission, at no extra cost to you. NairaExchangeRate.com is not a travel agent and does not sell tickets. Prices, schedules and rules are set by airlines and can change; always check the final price and conditions before you pay.</p></div>
+
+<script>
+(function(){
+  function ddmm(v){ var p = v.split("-"); return p[2] + p[1]; }
+  function url(from, to, out, back, pax){
+    return "https://www.aviasales.com/search/" + from + ddmm(out) + to + (back ? ddmm(back) : "") + pax + "?marker=610677";
+  }
+  var d = new Date(); d.setDate(d.getDate() + 21);
+  var iso = function(x){ return x.toISOString().slice(0, 10); };
+  var out = document.getElementById("flOut"); out.value = iso(d); out.min = iso(new Date());
+  document.getElementById("flBack").min = iso(new Date());
+  document.querySelectorAll("[data-route]").forEach(function(a){
+    var r = a.getAttribute("data-route").split("-"); a.href = url(r[0], r[1], iso(d), "", 1);
+  });
+  document.getElementById("flForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var f = document.getElementById("flFrom").value, t = document.getElementById("flTo").value;
+    if (f === t) { document.getElementById("flTo").focus(); return; }
+    window.open(url(f, t, out.value, document.getElementById("flBack").value, document.getElementById("flPax").value), "_blank", "noopener");
+  });
+})();
+</script>
