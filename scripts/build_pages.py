@@ -11,6 +11,15 @@ import json, os, re, glob, datetime, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.nairaexchangerate.com"
 ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1206574405796085" crossorigin="anonymous"></script>'
+TP = """<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = 'https://emrldco.com/NjEwNjc3.js?t=610677';
+      document.head.appendChild(script);
+  })();
+</script>"""
 CF = """<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6d101692571049ab806eddd168ceb165"}'></script><!-- End Cloudflare Web Analytics -->"""
 ICON = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23c8102e%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-size=%2240%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22white%22 text-anchor=%22middle%22%3E%E2%82%A6%3C/text%3E%3C/svg%3E'
 NAV = [("/", "Rates"), ("/send-money-to-nigeria", "Compare transfers"), ("/pound-to-naira-today", "Pound to Naira today"), ("/guides/", "Guides"), ("/about", "About"), ("/contact", "Contact")]
@@ -41,6 +50,7 @@ def page(meta, body, extra_head=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {ADS}
+{TP}
 <title>{title} | NairaExchangeRate</title>
 <meta name="description" content="{html.escape(meta['description'])}">
 <link rel="canonical" href="{url}">
