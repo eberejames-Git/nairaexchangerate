@@ -56,6 +56,9 @@ for amt in (100, 500, 1000):
               f'<td class="n">below ₦{perfect*0.97:,.0f}</td></tr>')
 
 partner_links = {n: (p["url"].replace("pubref:partner-panel", "pubref:compare")) for n, p in P.items()}
+DIR = [{"name": n, "partner": n in P, "payout": payout,
+        "url": (P[n]["url"].replace("pubref:partner-panel", "pubref:compare") if n in P else home)}
+       for n, home, how, payout, note in PROVIDERS]
 ALIASES = {"wise": "Wise", "lemfi": "LemFi", "taptap-send": "Taptap Send", "taptapsend": "Taptap Send"}
 
 body = f"""<p class="crumbs"><a href="/">Home</a> › Compare money transfers</p>
@@ -108,6 +111,7 @@ style = """<style>
 .badge{display:inline-block;font-size:.72rem;font-weight:800;background:#0a7a3d;color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px}
 table.dir td{font-size:.92rem}
 .go{white-space:nowrap}
+.live tr.divider td{background:var(--red-soft);font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .badge{white-space:nowrap}
 .sub{display:none;font-size:.82rem;color:var(--muted);margin-top:4px}
 @media (max-width:600px){.live .wide{display:none}.sub{display:block}.go{white-space:normal}.live td,.live th{padding:8px 6px}}
@@ -115,7 +119,7 @@ table.dir td{font-size:.92rem}
 
 script = """<script>
 (function(){
-  var PARTNER = __PARTNER__, ALIAS = __ALIAS__, MID = __MID__;
+  var PARTNER = __PARTNER__, ALIAS = __ALIAS__, MID = __MID__, DIR = __DIR__;
   var data = null, amt = 500;
   function fmt(n){ return "₦" + Math.round(n).toLocaleString("en-GB"); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -124,33 +128,46 @@ script = """<script>
     var h = p.deliveryMaxHours; if (h == null) return "—";
     if (h <= 1) return "Within an hour"; if (h <= 24) return "Within a day"; return "Up to " + Math.ceil(h/24) + " days";
   }
+  function key(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
   function render(){
     var box = document.getElementById("liveBody");
-    var list = data && data.amounts && data.amounts[amt];
-    if (!list || !list.length){
-      box.innerHTML = '<p class="muted">Live quotes are not available right now. Use the benchmark below and check the amount received in each provider\\'s app.</p>';
-      return;
-    }
-    list = list.slice().sort(function(a, b){ return b.received - a.received; });
-    var perfect = amt * MID, fastest = null;
+    var list = ((data && data.amounts && data.amounts[amt]) || []).slice().sort(function(a, b){ return b.received - a.received; });
+    var perfect = amt * MID, fastest = null, seen = {};
     list.forEach(function(p){ if (p.deliveryMaxHours != null && (fastest == null || p.deliveryMaxHours < fastest.deliveryMaxHours)) fastest = p; });
+    function dirFor(p){
+      var n = key(ALIAS[p.alias] || p.name);
+      for (var i = 0; i < DIR.length; i++) if (key(DIR[i].name) === n) return DIR[i];
+      return null;
+    }
     var rows = list.map(function(p, i){
-      var name = ALIAS[p.alias] || p.name, url = PARTNER[name];
+      var d = dirFor(p), name = d ? d.name : (ALIAS[p.alias] || p.name), url = d && d.url;
+      if (d) seen[d.name] = 1;
       var cost = (perfect - p.received) / perfect * 100;
       var badges = (i === 0 && list.length > 1 ? '<span class="badge">Most naira</span>' : "") + (fastest === p && list.length > 1 ? '<span class="badge">Fastest</span>' : "");
       var fee = p.fee != null ? "£" + Number(p.fee).toFixed(2) : "—", c = isFinite(cost) ? cost.toFixed(1) + "%" : "—";
-      return "<tr><td><strong>" + esc(name) + "</strong>" + (url ? ' <span class="tag">Partner</span>' : "") + badges +
+      return "<tr><td><strong>" + esc(name) + "</strong>" + (d && d.partner ? ' <span class="tag">Partner</span>' : "") + badges +
         '<span class="sub">Fee ' + fee + " · " + speed(p) + "</span></td>" +
         '<td class="n"><strong>' + fmt(p.received) + "</strong></td>" +
         '<td class="n wide">' + fee + "</td>" +
         '<td class="n wide">' + c + "</td>" +
         '<td class="wide">' + speed(p) + "</td>" +
-        '<td class="go">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="sponsored noopener">Get quote →</a>' : "") + "</td></tr>";
+        '<td class="go">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="' + (d.partner ? "sponsored" : "nofollow") + ' noopener">Get quote →</a>' : "") + "</td></tr>";
     }).join("");
-    var when = new Date(data.updated);
-    box.innerHTML = '<div class="tablewrap"><table><thead><tr><th>Provider</th><th class="n">Recipient gets</th><th class="n wide">Fee</th><th class="n wide">Cost vs CBN</th><th class="wide">Speed</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
-      '<p class="muted">Estimates for a bank-to-bank transfer of £' + amt.toLocaleString("en-GB") + ", checked " + when.toLocaleString("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}) +
-      ". Sorted by naira received. \\"Cost vs CBN\\" compares with the official CBN rate, so a provider can be slightly above or below it.</p>";
+    var rest = DIR.filter(function(d){ return !seen[d.name]; });
+    if (rest.length){
+      rows += '<tr class="divider"><td colspan="6">' + (list.length ? "No live quote yet: check the amount in their app" : "Live quotes are loading or unavailable: check each provider for today’s amount") + "</td></tr>";
+      rows += rest.map(function(d){
+        return "<tr><td><strong>" + esc(d.name) + "</strong>" + (d.partner ? ' <span class="tag">Partner</span>' : "") +
+          '<span class="sub">' + esc(d.payout) + "</span></td>" +
+          '<td class="n muted">—</td><td class="n wide muted">—</td><td class="n wide muted">—</td><td class="wide muted">' + esc(d.payout) + "</td>" +
+          '<td class="go">' + (d.url ? '<a href="' + esc(d.url) + '" target="_blank" rel="' + (d.partner ? "sponsored" : "nofollow") + ' noopener">Check today’s rate →</a>' : "") + "</td></tr>";
+      }).join("");
+    }
+    var note = list.length ? 'Live figures are estimates for a bank-to-bank transfer of £' + amt.toLocaleString("en-GB") + ", checked " +
+      new Date(data.updated).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}) +
+      '. Sorted by naira received. \"Cost vs CBN\" compares with the official CBN rate, so a provider can be slightly above or below it.' : "Compare the amount received in each app against today’s benchmark below.";
+    box.innerHTML = '<div class="tablewrap"><table><thead><tr><th>Provider</th><th class="n">Recipient gets</th><th class="n wide">Fee</th><th class="n wide">Cost vs CBN</th><th class="wide">Speed / payout</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
+      '<p class="muted">' + note + "</p>";
   }
   document.querySelectorAll(".amts button").forEach(function(b){
     b.addEventListener("click", function(){
@@ -163,7 +180,7 @@ script = """<script>
 })();
 </script>"""
 script = (script.replace("__PARTNER__", json.dumps(partner_links)).replace("__ALIAS__", json.dumps(ALIASES))
-          .replace("__MID__", json.dumps(mid)))
+          .replace("__MID__", json.dumps(mid)).replace("__DIR__", json.dumps(DIR)))
 
 ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Compare ways to send money from the UK to Nigeria",
       "dateModified": today.isoformat(), "publisher": {"@type": "Organization", "name": "PluxelSystems Limited"}}
