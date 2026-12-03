@@ -1,3 +1,4 @@
+import os
 """Update the data block inside index.html.
 
 Usage:
@@ -71,6 +72,11 @@ def main(patch_path):
     new = html[:m.start(2)] + "\n" + json.dumps(data, indent=2, ensure_ascii=False) + "\n" + html[m.end(2):]
     open(PATH, "w", encoding="utf-8").write(new)
     print("updated:", ", ".join(k for k in patch))
+    # Keep the daily "Pound to Naira today" page and sitemap dates in step with the data.
+    import subprocess
+    here = os.path.dirname(os.path.abspath(__file__))
+    for script in ("make_today_page.py", "build_pages.py"):
+        subprocess.run([sys.executable, os.path.join(here, script)], check=False)
 
 if __name__ == "__main__":
     main(sys.argv[1])
