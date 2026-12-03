@@ -54,7 +54,8 @@ button,input,select{font:inherit;color:inherit}
 .logo{display:flex;align-items:center;gap:10px;color:var(--on-red);text-decoration:none;font-family:var(--display);font-weight:900;font-size:1.2rem;letter-spacing:-.02em}
 .logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--on-red);color:var(--red-deep);font-style:normal;font-size:1.15rem}
 .logo span{color:var(--on-red-2)}
-.mast nav{display:flex;gap:20px}
+.mast .wrap{flex-wrap:wrap}
+.mast nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 .mast nav a{color:var(--on-red);text-decoration:none;font-size:.9rem;font-weight:600;opacity:.9}
 .mast nav a:hover{opacity:1;text-decoration:underline}
 .ticker{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;font-size:.86rem;border-bottom:3px solid var(--red)}
@@ -125,7 +126,8 @@ td.r{font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:70
 .up{color:var(--up)} .down{color:var(--down)}
 
 /* converter */
-.conv{display:grid;gap:10px}
+.conv{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.conv select{max-width:100%;min-width:0}
 .field label{display:block;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
 .box{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--bg)}
 .box:focus-within{border-color:var(--red)}
@@ -230,7 +232,6 @@ footer .wrap{padding-block:22px 34px;font-size:.84rem;color:var(--muted);display
 @media (max-width:860px){
   .hero-card{grid-template-columns:1fr}
   .cols{grid-template-columns:minmax(0,1fr)}
-  .mast nav{display:none}
 }
 @media (max-width:520px){
   .quotes,.gaps{grid-template-columns:1fr}
@@ -747,7 +748,7 @@ footer .wrap{padding-block:22px 34px;font-size:.84rem;color:var(--muted);display
 <header class="mast">
   <div class="wrap">
     <a class="logo" href="#top"><i>₦</i>NairaExchangeRate</a>
-    <nav aria-label="Sections"><a href="#rates">Rates</a><a href="#converter">Converter</a><a href="#history">History</a><a href="#news">News</a><a href="#market">Buy / Sell</a></nav>
+    <nav aria-label="Main"><a href="#rates">Rates</a><a href="#converter">Converter</a><a href="/pound-to-naira-today">Pound to Naira today</a><a href="/guides/">Guides</a><a href="/about">About</a><a href="/contact">Contact</a></nav>
   </div>
 </header>
 <div class="ticker" data-p="1" aria-label="Rate ticker"><div class="ticker-track" id="ticker"></div></div>
@@ -912,7 +913,7 @@ footer .wrap{padding-block:22px 34px;font-size:.84rem;color:var(--muted);display
 </main>
 
 <footer>
-  <div class="wrap"><span>© NairaExchangeRate.com · <a href="/privacy">Privacy, cookies &amp; disclosures</a> · <a href="mailto:nairaexchanger@gmail.com">Contact</a></span><span>Rates are for information only and are not financial advice. Confirm with your provider before you transact.</span></div>
+  <div class="wrap"><span>© NairaExchangeRate.com · <a href="/pound-to-naira-today">Pound to Naira today</a> · <a href="/guides/">Guides</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy, cookies &amp; disclosures</a></span><span>Rates are for information only and are not financial advice. Confirm with your provider before you transact.</span></div>
 </footer>
 
 <script>

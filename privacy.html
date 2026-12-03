@@ -17,7 +17,7 @@
 body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 .wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .mast{background:var(--red-deep)}
-.mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;max-width:1120px}
+.mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;max-width:1120px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--display);font-weight:900;font-size:1.2rem;letter-spacing:-.02em}
 .logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#fff;color:var(--red-deep);font-style:normal}
 .mast a.back{color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
@@ -35,7 +35,7 @@ footer .wrap{padding-block:0 34px;font-size:.84rem;color:var(--muted)}
 </style>
 </head>
 <body>
-<header class="mast"><div class="wrap"><a class="logo" href="/"><i>₦</i>NairaExchangeRate</a><a class="back" href="/">← Back to rates</a></div></header>
+<header class="mast"><div class="wrap"><a class="logo" href="/"><i>₦</i>NairaExchangeRate</a><nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px 18px"><a class="back" href="/">Rates</a><a class="back" href="/pound-to-naira-today">Pound to Naira today</a><a class="back" href="/guides/">Guides</a><a class="back" href="/about">About</a><a class="back" href="/contact">Contact</a></nav></div></header>
 <main class="wrap">
 <div class="card">
 <h1>Privacy, cookies &amp; disclosures</h1>
