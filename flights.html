@@ -48,6 +48,9 @@
 .fl-search button{font:inherit;font-weight:800;padding:12px 16px;border:0;border-radius:12px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7d0a1c,#c8102e)}
 .fl-search button:hover{filter:brightness(1.08)}
 .fl-hint{font-size:.82rem;color:var(--muted);margin:10px 14px 0}
+.fl-widget{margin:22px 0 6px;border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,#fff1ef,#fff7e8);box-shadow:0 10px 24px rgba(40,0,8,.1);overflow:hidden}
+.fl-widget h2{margin:0 0 10px;color:#1c1315}
+.fl-widget iframe,.fl-widget > div{max-width:100%}
 .fl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:18px 0 6px;padding:0;list-style:none}
 .fl-cards li{margin:0}
 .fl-card{display:block;height:100%;border-radius:18px;padding:18px 18px 16px;color:#fff;text-decoration:none;position:relative;overflow:hidden;
@@ -101,6 +104,11 @@
   <div><button type="submit">Search flights →</button></div>
 </form>
 <p class="fl-hint">Opens fare results from our travel partner in a new tab. Prices are set by airlines and agents and can change quickly.</p>
+
+<div class="fl-widget">
+<h2>Live fares</h2>
+<script async src="https://tpwgt.com/content?trs=610677&shmarker=815998&locale=en&powered_by=true&color_button=%23f2685f&color_focused=%23f2685f&secondary=%23FFFFFF&dark=%2311100f&light=%23FFFFFF&special=%23C4C4C4&border_radius=5&plain=false&no_labels=true&promo_id=8588&campaign_id=541" charset="utf-8"></script>
+</div>
 
 <h2>Popular routes</h2>
 <ul class="fl-cards">
