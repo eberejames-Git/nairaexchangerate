@@ -13,7 +13,7 @@ SITE = "https://nairaexchangerate.com"
 ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1206574405796085" crossorigin="anonymous"></script>'
 CF = """<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6d101692571049ab806eddd168ceb165"}'></script><!-- End Cloudflare Web Analytics -->"""
 ICON = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23c8102e%22/%3E%3Ctext x=%2232%22 y=%2246%22 font-size=%2240%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22white%22 text-anchor=%22middle%22%3E%E2%82%A6%3C/text%3E%3C/svg%3E'
-NAV = [("/", "Rates"), ("/pound-to-naira-today", "Pound to Naira today"), ("/guides/", "Guides"), ("/about", "About"), ("/contact", "Contact")]
+NAV = [("/", "Rates"), ("/send-money-to-nigeria", "Compare transfers"), ("/pound-to-naira-today", "Pound to Naira today"), ("/guides/", "Guides"), ("/about", "About"), ("/contact", "Contact")]
 
 
 def nice(d):
@@ -119,7 +119,7 @@ def build():
     out_paths.append(("guides/", latest))
     # sitemap
     today = datetime.date.today().isoformat()
-    urls = [("", today), ("pound-to-naira-today", today), ("privacy", "2026-11-29")] + [
+    urls = [("", today), ("send-money-to-nigeria", today), ("pound-to-naira-today", today), ("privacy", "2026-11-29")] + [
         (p.removesuffix("/index") + ("/" if p.endswith("index") else ""), u) for p, u in out_paths]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{SITE}/{p}</loc><lastmod>{u}</lastmod></url>\n" for p, u in urls) + "</urlset>\n"

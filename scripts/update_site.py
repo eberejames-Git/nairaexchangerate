@@ -75,7 +75,7 @@ def main(patch_path):
     # Keep the daily "Pound to Naira today" page and sitemap dates in step with the data.
     import subprocess
     here = os.path.dirname(os.path.abspath(__file__))
-    for script in ("make_today_page.py", "build_pages.py"):
+    for script in ("make_today_page.py", "make_compare_page.py", "build_pages.py"):
         subprocess.run([sys.executable, os.path.join(here, script)], check=False)
 
 if __name__ == "__main__":
