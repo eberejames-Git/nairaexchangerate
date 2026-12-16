@@ -5,8 +5,8 @@ $1 = ₦1,398.88
 £1 = ₦1,785.95
 €1 = ₦1,498.06
 
-UK parallel rate (updated Tue 15 Dec 2026, 05:27):
-Send £1 → ₦1,920 · Buy £1 for ₦2,010
+UK parallel rate (updated Wed 16 Dec 2026, 18:49):
+Send £1 → ₦1,905 · Buy £1 for ₦1,995
 
 Live rates & converter: nairaexchangerate.com
 Daily rates on WhatsApp: https://whatsapp.com/channel/0029VbEJwXxCnA7nV3kcN73I
