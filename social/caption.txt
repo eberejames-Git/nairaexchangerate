@@ -1,9 +1,9 @@
 🇳🇬 Naira exchange rates · Wed 23 Dec 2026
 
-Official CBN rate (Tue 22 Dec 2026):
-$1 = ₦1,398.09
-£1 = ₦1,788.01
-€1 = ₦1,494.97
+Official CBN rate (Wed 23 Dec 2026):
+$1 = ₦1,399.44
+£1 = ₦1,785.40
+€1 = ₦1,494.18
 
 UK parallel rate (updated Tue 22 Dec 2026, 19:55):
 Send £1 → ₦1,901 · Buy £1 for ₦1,991
